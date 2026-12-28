@@ -1,5 +1,5 @@
 /* Tanvi Patel portfolio v3 — vanilla JS life:
-   rotating words, petals, Pebble, interactive ORDEXA tick demo,
+   rotating words, Pebble, interactive ORDEXA tick demo,
    CookedGPT mood typewriter, reveal-on-scroll, tilt, magnetic buttons. */
 (function () {
   "use strict";
@@ -47,68 +47,12 @@
     }
   }
 
-  /* ---------- falling petals / sparkles ---------- */
-  var canvas = document.getElementById("petals");
-  if (canvas && !reduced) {
-    var ctx = canvas.getContext("2d");
-    var W, H, petals = [];
-    var COLORS = ["rgba(244,184,193,", "rgba(159,190,169,", "rgba(251,227,194,", "rgba(217,138,150,"];
-    function resize() {
-      W = canvas.width = window.innerWidth;
-      H = canvas.height = window.innerHeight;
-    }
-    resize();
-    window.addEventListener("resize", resize);
-    var COUNT = Math.min(42, Math.floor(window.innerWidth / 34));
-    for (var i = 0; i < COUNT; i++) {
-      petals.push({
-        x: Math.random() * window.innerWidth,
-        y: Math.random() * window.innerHeight,
-        r: 2.2 + Math.random() * 4.2,
-        vy: 0.25 + Math.random() * 0.55,
-        sway: Math.random() * Math.PI * 2,
-        swaySpeed: 0.004 + Math.random() * 0.01,
-        rot: Math.random() * Math.PI,
-        vr: (Math.random() - 0.5) * 0.02,
-        color: COLORS[i % COLORS.length],
-        alpha: 0.35 + Math.random() * 0.4,
-        petal: Math.random() > 0.45
-      });
-    }
-    (function drawPetals() {
-      ctx.clearRect(0, 0, W, H);
-      for (var j = 0; j < petals.length; j++) {
-        var p = petals[j];
-        p.y += p.vy;
-        p.sway += p.swaySpeed;
-        p.x += Math.sin(p.sway) * 0.55;
-        p.rot += p.vr;
-        if (p.y > H + 16) { p.y = -16; p.x = Math.random() * W; }
-        if (p.x > W + 16) p.x = -16;
-        if (p.x < -16) p.x = W + 16;
-        ctx.save();
-        ctx.translate(p.x, p.y);
-        ctx.rotate(p.rot);
-        ctx.fillStyle = p.color + p.alpha + ")";
-        ctx.beginPath();
-        if (p.petal) {
-          ctx.ellipse(0, 0, p.r, p.r * 0.55, 0, 0, Math.PI * 2);
-        } else {
-          ctx.arc(0, 0, p.r * 0.5, 0, Math.PI * 2);
-        }
-        ctx.fill();
-        ctx.restore();
-      }
-      requestAnimationFrame(drawPetals);
-    })();
-  }
-
   /* ---------- Pebble says hello ---------- */
   var pebbleBtn = document.getElementById("pebbleBtn");
   var pebbleBubble = document.getElementById("pebbleBubble");
   var pebbleLines = [
     "hello, I'm Pebble!",
-    "I live in ORDEXA ✿",
+    "I live in ORDEXA",
     "tick a task below!",
     "Tanvi built me live",
     "everything in its place"

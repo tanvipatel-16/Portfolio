@@ -29,19 +29,18 @@ h2 em,h3 em{color:var(--rose);font-style:italic}
   animation:gradFlow 7s ease-in-out infinite;
 }
 @keyframes gradFlow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
-.label{font-size:.8rem;font-weight:700;letter-spacing:.16em;text-transform:lowercase;color:var(--rose)}
+.label{font-size:.75rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--rose)}
 .label-sage{color:var(--sage-deep)}
 
 /* ---- living background ---- */
 .blobs{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
-.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.58;will-change:transform}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.42;will-change:transform}
 .blob-rose{width:560px;height:560px;left:-160px;top:-180px;background:#F7CDD2;animation:drift1 22s ease-in-out infinite alternate}
 .blob-sage{width:520px;height:520px;right:-170px;top:6%;background:#CFE3D2;animation:drift2 26s ease-in-out infinite alternate}
 .blob-peach{width:460px;height:460px;left:32%;top:58%;background:#FBE3C2;opacity:.55;animation:drift1 30s ease-in-out infinite alternate-reverse}
 .blob-lilac{width:380px;height:380px;right:8%;bottom:-140px;background:#EADCF2;opacity:.5;animation:drift2 24s ease-in-out infinite alternate-reverse}
 @keyframes drift1{from{transform:translate(0,0) scale(1)}to{transform:translate(90px,70px) scale(1.14)}}
 @keyframes drift2{from{transform:translate(0,0) scale(1.08)}to{transform:translate(-80px,90px) scale(.94)}}
-#petals{position:fixed;inset:0;z-index:-1;pointer-events:none}
 
 /* ---- nav ---- */
 .nav{
@@ -142,21 +141,6 @@ main{max-width:920px;margin:0 auto;padding:0 1.25rem}
   background:var(--rose);animation:cueDrop 1.9s ease-in-out infinite;
 }
 @keyframes cueDrop{0%{transform:translateY(0);opacity:1}70%{transform:translateY(16px);opacity:0}100%{transform:translateY(0);opacity:0}}
-
-/* ---- marquee ---- */
-.marquee{
-  margin:3.4rem calc(50% - 50vw) 0;padding:1rem 0;overflow:hidden;
-  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
-  background:rgba(255,255,255,.45);backdrop-filter:blur(6px);
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
-          mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
-}
-.marquee-track{display:flex;width:max-content;animation:marquee 34s linear infinite}
-.marquee:hover .marquee-track{animation-play-state:paused}
-.marquee-track span{
-  font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:1.12rem;color:#A97A7A;white-space:nowrap;padding-right:.5rem;
-}
-@keyframes marquee{to{transform:translateX(-50%)}}
 
 /* ---- project cards + living demos ---- */
 .card{
@@ -284,7 +268,11 @@ main{max-width:920px;margin:0 auto;padding:0 1.25rem}
 @keyframes pulseDot{70%{box-shadow:0 0 0 8px rgba(95,138,114,0)}100%{box-shadow:0 0 0 0 rgba(95,138,114,0)}}
 
 /* ---- skills ---- */
-.chips{display:flex;flex-wrap:wrap;gap:.65rem}
+.skill-groups{display:flex;flex-direction:column;gap:1.35rem}
+.skill-group{display:grid;grid-template-columns:150px 1fr;gap:1rem;align-items:start;padding-bottom:1.35rem;border-bottom:1px solid var(--line)}
+.skill-group:last-child{border-bottom:none;padding-bottom:0}
+.skill-group h3{font-family:'Quicksand',system-ui,sans-serif;font-size:.8rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--sage-deep);padding-top:.65rem}
+.skill-chips{display:flex;flex-wrap:wrap;gap:.65rem}
 .chips span{
   background:rgba(255,255,255,.9);border:1.5px solid #EFE0D8;color:var(--muted);font-weight:600;font-size:.93rem;
   padding:.55rem 1.1rem;border-radius:999px;opacity:0;transform:translateY(16px) scale(.92);
@@ -293,8 +281,8 @@ main{max-width:920px;margin:0 auto;padding:0 1.25rem}
 .chips.in span{animation:chipPop .6s cubic-bezier(.34,1.56,.64,1) forwards;animation-delay:calc(var(--i)*55ms)}
 @keyframes chipPop{to{opacity:1;transform:none}}
 .chips span:hover{transform:translateY(-3px) scale(1.04)!important;box-shadow:0 10px 20px rgba(125,95,95,.14)}
-.chips span:nth-child(3n){border-color:#CFE0D2;color:var(--sage-deep)}
-.chips span:nth-child(3n+1){border-color:#EBCFD2;color:var(--rose-deep)}
+.skill-group:nth-child(even) .skill-chips span{border-color:#CFE0D2;color:var(--sage-deep)}
+.skill-group:nth-child(odd) .skill-chips span{border-color:#EBCFD2;color:var(--rose-deep)}
 
 /* ---- about + contact ---- */
 .about-card,.contact-card{padding:2.2rem}
@@ -308,7 +296,6 @@ main{max-width:920px;margin:0 auto;padding:0 1.25rem}
 .contact-section{text-align:center;padding-bottom:1rem}
 .closing{font-size:clamp(2.6rem,10vw,4.4rem)!important;margin:.5rem 0 2rem!important}
 .contact-card p{color:var(--muted)}
-.resume-note{margin-top:1.4rem;font-size:.85rem;font-weight:600;letter-spacing:.1em;text-transform:lowercase;color:#C9A3A8}
 
 footer{text-align:center;padding:3.6rem 1rem 2.6rem;color:#A98B8B;font-size:.88rem;font-weight:600}
 
@@ -333,7 +320,8 @@ footer{text-align:center;padding:3.6rem 1rem 2.6rem;color:#A98B8B;font-size:.88r
   .pebble{width:104px;height:104px}
   .pebble-bubble{left:calc(50% + 36px)}
   .about-card,.contact-card{padding:1.6rem}
-  .marquee-track span{font-size:1rem}
+  .skill-group{grid-template-columns:1fr;gap:.55rem}
+  .skill-group h3{padding-top:0}
 }
 @media(max-width:380px){
   .nav nav a:not(.nav-contact){display:none}
@@ -346,5 +334,4 @@ footer{text-align:center;padding:3.6rem 1rem 2.6rem;color:#A98B8B;font-size:.88r
   *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
   .reveal,.hero-in{opacity:1;transform:none}
   .chips span{opacity:1;transform:none}
-  #petals{display:none}
 }
