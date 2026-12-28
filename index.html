@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tanvi Patel — AI Software Developer Intern</title>
+<meta name="description" content="Tanvi Patel develops complete software using AI tools and ships it live. Creator of ORDEXA and CookedGPT. BSc AI student looking for remote part-time AI Software Developer Intern roles.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%237FA88F'/%3E%3Ccircle cx='24' cy='28' r='3.4' fill='%232F3A3A'/%3E%3Ccircle cx='40' cy='28' r='3.4' fill='%232F3A3A'/%3E%3Cellipse cx='18' cy='37' rx='5' ry='3.4' fill='%23F4B8C1'/%3E%3Cellipse cx='46' cy='37' rx='5' ry='3.4' fill='%23F4B8C1'/%3E%3Cellipse cx='32' cy='39' rx='4' ry='5' fill='%232F3A3A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="blobs" aria-hidden="true">
+  <span class="blob blob-rose"></span>
+  <span class="blob blob-sage"></span>
+  <span class="blob blob-peach"></span>
+  <span class="blob blob-lilac"></span>
+</div>
+<canvas id="petals" aria-hidden="true"></canvas>
+
+<header class="nav">
+  <a class="brand" href="#top">Tanvi <em>Patel</em></a>
+  <nav>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#about">About</a>
+    <a href="#contact" class="nav-contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <p class="label hero-in" style="--d:.05s">✿ ai software developer intern</p>
+    <h1 class="hero-in" style="--d:.15s">Tanvi<br><em class="grad-word">Patel</em></h1>
+
+    <p class="rotator hero-in" style="--d:.3s" aria-live="polite">
+      <span class="rotator-fixed">I</span>
+      <span class="rotator-word" id="rotatorWord">build live products</span>
+      <span class="caret" aria-hidden="true"></span>
+    </p>
+
+    <p class="hero-line hero-in" style="--d:.45s">BSc AI student who develops complete software using AI tools — idea, design, features, deployment — and puts it live on its own domain.</p>
+
+    <div class="hero-btns hero-in" style="--d:.6s">
+      <a class="btn btn-rose shine magnetic" href="#projects">See my work ↓</a>
+      <a class="btn btn-ghost shine magnetic" href="#contact">Contact Me</a>
+    </div>
+
+    <button class="pebble-wrap hero-in" style="--d:.75s" id="pebbleBtn" type="button" aria-label="Say hello to Pebble">
+      <svg class="pebble" viewBox="0 0 120 120" role="img" aria-label="Pebble, the ORDEXA companion">
+        <rect x="14" y="14" width="92" height="92" rx="34" fill="#8FBC9F"/>
+        <rect x="14" y="14" width="92" height="92" rx="34" fill="url(#pebbleShade)"/>
+        <defs>
+          <linearGradient id="pebbleShade" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#ffffff" stop-opacity=".35"/>
+            <stop offset=".55" stop-color="#ffffff" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <g class="pebble-eyes">
+          <circle cx="44" cy="54" r="4.6" fill="#2F3A3A"/>
+          <circle cx="76" cy="54" r="4.6" fill="#2F3A3A"/>
+        </g>
+        <ellipse cx="32" cy="68" rx="8" ry="5" fill="#F4B8C1" opacity=".9"/>
+        <ellipse cx="88" cy="68" rx="8" ry="5" fill="#F4B8C1" opacity=".9"/>
+        <ellipse class="pebble-mouth" cx="60" cy="70" rx="5.5" ry="7" fill="#2F3A3A"/>
+        <path class="pebble-smile" d="M48 66 Q60 79 72 66" fill="none" stroke="#2F3A3A" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <span class="pebble-hint">tap Pebble ✿</span>
+      <span class="pebble-bubble" id="pebbleBubble">hello, I'm Pebble!</span>
+    </button>
+
+    <div class="stats hero-in" style="--d:.9s">
+      <div><strong data-count="2">0</strong><span>live products</span></div>
+      <div><strong data-count="2">0</strong><span>custom domains</span></div>
+      <div><strong>✓</strong><span>google sign-in shipped</span></div>
+    </div>
+
+    <a class="scroll-cue" href="#projects" aria-label="Scroll to projects"><span></span></a>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>ai-assisted development ✿ live products ✿ product design ✿ google sign-in ✿ custom domains ✿ mobile-first ✿ shipped, not just started ✿&nbsp;</span>
+      <span>ai-assisted development ✿ live products ✿ product design ✿ google sign-in ✿ custom domains ✿ mobile-first ✿ shipped, not just started ✿&nbsp;</span>
+    </div>
+  </div>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="section">
+    <p class="label reveal">✿ my work — try it, right here</p>
+    <h2 class="reveal">Projects that are <em>alive</em></h2>
+
+    <!-- ORDEXA interactive card -->
+    <article class="card project tilt reveal">
+      <div class="demo demo-sage">
+        <p class="demo-tag">try me · tap a task</p>
+        <div class="mini-app" id="ordexaDemo">
+          <div class="mini-head">
+            <span class="mini-logo"></span>
+            <div>
+              <strong>Today</strong>
+              <small id="ordexaCount">0 of 3 done</small>
+            </div>
+            <svg class="mini-pebble" viewBox="0 0 120 120" aria-hidden="true">
+              <rect x="14" y="14" width="92" height="92" rx="34" fill="#8FBC9F"/>
+              <g class="mini-eyes"><circle cx="44" cy="54" r="5" fill="#2F3A3A"/><circle cx="76" cy="54" r="5" fill="#2F3A3A"/></g>
+              <ellipse cx="32" cy="68" rx="8" ry="5" fill="#F4B8C1"/>
+              <ellipse cx="88" cy="68" rx="8" ry="5" fill="#F4B8C1"/>
+              <ellipse class="mini-mouth" cx="60" cy="70" rx="5.5" ry="7" fill="#2F3A3A"/>
+              <path class="mini-smile" d="M48 66 Q60 79 72 66" fill="none" stroke="#2F3A3A" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="mini-progress"><span id="ordexaBar"></span></div>
+          <ul class="mini-tasks">
+            <li><button type="button" class="mini-task"><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 13l4.5 4.5L19 7"/></svg></span><span class="mini-task-text">Design the dashboard</span><i class="dot dot-high"></i></button></li>
+            <li><button type="button" class="mini-task"><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 13l4.5 4.5L19 7"/></svg></span><span class="mini-task-text">Add Google sign-in</span><i class="dot dot-med"></i></button></li>
+            <li><button type="button" class="mini-task"><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 13l4.5 4.5L19 7"/></svg></span><span class="mini-task-text">Ship it live ✿</span><i class="dot dot-low"></i></button></li>
+          </ul>
+          <p class="mini-msg" id="ordexaMsg">a calm place for the whole year</p>
+        </div>
+      </div>
+      <div class="project-body">
+        <p class="label label-sage"><span class="live-dot"></span> live · ordexa.creativeinfo.store</p>
+        <h3>ORDEXA</h3>
+        <p class="project-desc">A calm notes &amp; everyday-task planner — Today / Weekly / Monthly / Yearly lists, Notes, Calendar, and Pebble, a companion whose expression follows your progress.</p>
+        <ul>
+          <li>Designed the full interface myself</li>
+          <li>Built end-to-end with AI tools — design, features, deployment</li>
+          <li>Try the tick above — it works in the real app too</li>
+        </ul>
+        <p class="tech">React · Node/Express · Prisma/Postgres · Google sign-in</p>
+        <div class="card-btns">
+          <a class="btn btn-sage shine" href="https://ordexa.creativeinfo.store" target="_blank" rel="noopener">Live Site ↗</a>
+          <a class="btn btn-ghost shine" href="https://github.com/tanvipatel-16/ORDEXA" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- CookedGPT interactive card -->
+    <article class="card project tilt reveal">
+      <div class="demo demo-rose">
+        <p class="demo-tag">try me · pick a mood</p>
+        <div class="mini-app mini-cooked" id="cookedDemo">
+          <div class="mini-head">
+            <span class="mini-pot" aria-hidden="true">♨</span>
+            <div>
+              <strong>cooked<em>gpt</em></strong>
+              <small>pick a mood, get cooked</small>
+            </div>
+          </div>
+          <div class="mood-chips" role="group" aria-label="Choose a roast mood">
+            <button type="button" class="mood-chip is-active" data-mood="diva">Diva</button>
+            <button type="button" class="mood-chip" data-mood="savage">Savage</button>
+            <button type="button" class="mood-chip" data-mood="sigma">Sigma</button>
+            <button type="button" class="mood-chip" data-mood="parents">Indian Parents</button>
+            <button type="button" class="mood-chip" data-mood="pookie">Pookie</button>
+            <button type="button" class="mood-chip" data-mood="iced">Iced</button>
+          </div>
+          <div class="heat">
+            <span>heat</span>
+            <input type="range" id="heatRange" min="1" max="10" value="7" aria-label="Roast heat">
+            <strong id="heatVal">7/10</strong>
+          </div>
+          <div class="roast-box">
+            <p id="roastText"></p>
+            <span class="caret caret-rose" id="roastCaret" aria-hidden="true"></span>
+          </div>
+          <button type="button" class="btn btn-rose shine roast-again" id="roastAgain">Roast me again</button>
+        </div>
+      </div>
+      <div class="project-body">
+        <p class="label"><span class="live-dot live-dot-rose"></span> live · cookedgpt.creativeinfo.store</p>
+        <h3>Cooked<em>GPT</em></h3>
+        <p class="project-desc">An AI roast app — pick a mood, set the heat, get cooked. Six personalities from Diva to Indian Parents, intensity from mild to nuclear.</p>
+        <ul>
+          <li>6 personalities with adjustable roast intensity</li>
+          <li>Sample roasts anyone can try, no account needed</li>
+          <li>Soft cream design that feels right on phone and desktop</li>
+        </ul>
+        <p class="tech">Flask · Groq AI · Google sign-in · custom domain</p>
+        <div class="card-btns">
+          <a class="btn btn-rose shine" href="https://cookedgpt.creativeinfo.store" target="_blank" rel="noopener">Live Site ↗</a>
+          <a class="btn btn-ghost shine" href="https://github.com/tanvipatel-16/CookedGPT" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="section">
+    <p class="label reveal">✿ what i work with</p>
+    <h2 class="reveal">Skills</h2>
+    <div class="chips reveal">
+      <span>AI-assisted development</span><span>Python</span><span>JavaScript</span>
+      <span>HTML/CSS</span><span>React</span><span>Flask</span><span>Node/Express</span>
+      <span>Git &amp; GitHub</span><span>Render deployment</span><span>Google OAuth</span>
+      <span>Product design</span><span>UI design</span>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="section">
+    <p class="label reveal">✿ a little about me</p>
+    <h2 class="reveal">About</h2>
+    <div class="card about-card reveal">
+      <p class="about-big">I turn ideas into <em>finished, live products</em> — with AI tools as my building partner.</p>
+      <p>I'm a BSc Artificial Intelligence student at St. Xavier's College, Ahmedabad. I develop complete software using AI tools — idea, design, features, deployment — and put products live on their own domains.</p>
+      <p>My strength is finishing what I start. I'm looking for <strong>remote part-time AI Software Developer Intern</strong> roles.</p>
+      <p class="cert">🎓 <a href="https://freecodecamp.org/certification/pateltanvi1609/python-v9" target="_blank" rel="noopener">freeCodeCamp Python Certification ↗</a></p>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section contact-section">
+    <p class="label reveal">✿ say hello</p>
+    <h2 class="closing reveal">Let's build<br>something <em class="grad-word">live.</em></h2>
+    <div class="card contact-card reveal">
+      <p>Open to remote part-time AI Software Developer Intern roles and small project work.</p>
+      <div class="card-btns center">
+        <a class="btn btn-rose shine magnetic" href="mailto:ptanvi628@gmail.com">Email Me</a>
+        <a class="btn btn-ghost shine magnetic" href="https://www.linkedin.com/in/tanvipatel16" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn btn-ghost shine magnetic" href="https://github.com/tanvipatel-16" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <p class="resume-note">Resume coming soon</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>© 2026 Tanvi Patel · Built and deployed by me ✿</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
