@@ -118,45 +118,83 @@
   }
 
   /* ---------- CookedGPT mini demo: mood + heat typewriter ---------- */
+  /* lines per mood, per heat band: mild 1-3, medium 4-6, spicy 7-8, nuclear 9-10 */
   var roasts = {
-    diva: [
-      "Darling, your camera roll has 400 selfies and somehow every single one is the same angle.",
-      "You call it a 'main character moment'. Everyone else calls it Tuesday."
-    ],
-    savage: [
-      "Your screen time report filed a complaint. Even your phone needs a break from you.",
-      "You have 47 tabs open and zero of them is the thing you actually needed."
-    ],
-    sigma: [
-      "Grindset update: you watched motivational videos for three hours. The grind remains unstarted.",
-      "Silent. Focused. Still on the same level since March."
-    ],
-    parents: [
-      "Beta, Sharma ji's son built an app. You built a sleep schedule of 3 a.m. to noon.",
-      "Phone charge karne mein expert, career charge karne mein loading…"
-    ],
-    pookie: [
-      "Pookie, your biggest achievement today was finding the charger you were already holding.",
-      "You are not lazy, you are just in energy-saving mode since 2023."
-    ],
-    iced: [
-      "Cold take: your 'I'll start Monday' has celebrated three birthdays.",
-      "Zero degrees of effort, and somehow still melting under pressure."
-    ]
+    diva: {
+      mild: ["Darling, even your mirror asked for a day off — 400 selfies, one angle.",
+             "Your entrance is iconic. Your exit? Still loading."],
+      medium: ["You call it a 'main character moment'. Everyone else calls it Tuesday.",
+               "The spotlight follows you everywhere. Mostly because you keep moving it."],
+      spicy: ["Your camera roll is 90% you, 10% screenshots you'll never open. A museum of one.",
+              "Drama level: you rehearse arguments in the shower and still lose them."],
+      nuclear: ["Breaking news: the main character has been recast. The audience voted with popcorn.",
+                "Your ego entered the room five minutes before you did — and it took the best seat."]
+    },
+    savage: {
+      mild: ["Your screen time report sighed. Even your phone wants a break from you.",
+             "47 tabs open, and the one you need is playing hide and seek."],
+      medium: ["Your to-do list is just a diary of things you'll feel guilty about tomorrow.",
+               "You don't procrastinate. You professionally reschedule your own life."],
+      spicy: ["Your alarm clock has given up. It now just watches you sleep, disappointed.",
+              "Motivation called. It went to voicemail. Again."],
+      nuclear: ["Your potential filed a missing-person report. Last seen: 'I'll start Monday.'",
+                "Even your shadow left early today. It said the vibes were too unproductive."]
+    },
+    sigma: {
+      mild: ["Grindset update: three hours of motivational videos. The grind remains unstarted.",
+             "Silent. Focused. Still on the same level since March."],
+      medium: ["You wake at 5 a.m. in your plans. In reality, the plan wakes up without you.",
+               "Discipline is your wallpaper. Literally — it's only on the screen."],
+      spicy: ["The lone wolf howls at the moon. The moon asked him to get a job.",
+              "Your journal has goals. Your calendar has excuses. They don't talk anymore."],
+      nuclear: ["Sigma rule #1: never explain. Good, because nobody can explain this routine.",
+                "The grindset is a screensaver. Behind it, nothing is running."]
+    },
+    parents: {
+      mild: ["Beta, phone charge karne mein expert, career charge karne mein loading…",
+             "Sharma ji's son built an app. You built a 3 a.m. sleep schedule."],
+      medium: ["Itna phone chalaya, ab phone tumhe chala raha hai.",
+               "Padhai ka plan banaya tha, plan hi padh liya, bas."],
+      spicy: ["Result aane par 'paper tough tha' — paper ne bhi yahi kaha tumhare baare mein.",
+              "Ghar ka kaam: loading. Dost ki party: instantly ready. Wah beta."],
+      nuclear: ["Beta, tumhari degree se zyada tumhara screen time impressive hai.",
+                "Humne tumhe bada kiya, tumne sirf data pack bada kiya."]
+    },
+    pookie: {
+      mild: ["Pookie, your biggest win today: finding the charger you were already holding.",
+             "You're not lazy, you're in energy-saving mode since 2023."],
+      medium: ["Pookie went to get water, came back with snacks, forgot the water. Iconic.",
+               "Your blanket has a stronger grip on your life than your goals do."],
+      spicy: ["Pookie's five-year plan is a nap with extra steps.",
+              "You said 'five more minutes' in 2022. We're still counting."],
+      nuclear: ["Pookie, even your teddy bear is asking about your career plans.",
+                "Certified cutie, professionally horizontal. The couch has adopted you."]
+    },
+    iced: {
+      mild: ["Cold take: your 'I'll start Monday' just celebrated another birthday.",
+             "Zero degrees of effort, somehow still melting under pressure."],
+      medium: ["Your enthusiasm has a freezer burn. Thaw pending since last year.",
+               "Ice cold replies, ice cold plans. At least you're consistent."],
+      spicy: ["Even Antarctica called — your motivation is colder than their winter.",
+              "Frozen goals, frozen schedule. The defrost button is right there, bestie."],
+      nuclear: ["Absolute zero. Scientists are studying your drive for a new temperature scale.",
+                "Your ambition is in deep freeze. Archaeologists will find it perfectly preserved."]
+    }
   };
   var roastText = document.getElementById("roastText");
   var roastAgain = document.getElementById("roastAgain");
   var heatRange = document.getElementById("heatRange");
   var heatVal = document.getElementById("heatVal");
   var moodChips = document.querySelectorAll(".mood-chip");
-  var currentMood = "diva", roastIdx = {}, typeTimer = null;
+  var currentMood = "diva", lastLine = "", typeTimer = null;
 
-  function heatLabel(v) {
-    if (v <= 3) return v + "/10 · mild";
-    if (v <= 6) return v + "/10 · medium";
-    if (v <= 8) return v + "/10 · spicy";
-    return v + "/10 · nuclear";
+  function heatBand(v) {
+    if (v <= 3) return "mild";
+    if (v <= 6) return "medium";
+    if (v <= 8) return "spicy";
+    return "nuclear";
   }
+  function heatLabel(v) { return v + "/10 · " + heatBand(v); }
   function typeRoast(text) {
     clearInterval(typeTimer);
     if (reduced) { roastText.textContent = text; return; }
@@ -169,28 +207,38 @@
     }, 22);
   }
   function serveRoast() {
-    var list = roasts[currentMood];
-    roastIdx[currentMood] = ((roastIdx[currentMood] || 0) + 1) % list.length;
-    typeRoast(list[roastIdx[currentMood]]);
+    var v = heatRange ? +heatRange.value : 7;
+    var list = roasts[currentMood][heatBand(v)];
+    var next = list[Math.floor(Math.random() * list.length)];
+    if (list.length > 1) {
+      var guard = 0;
+      while (next === lastLine && guard++ < 10) {
+        next = list[Math.floor(Math.random() * list.length)];
+      }
+    }
+    lastLine = next;
+    typeRoast(next);
   }
   if (roastText) {
-    roastIdx[currentMood] = 0;
-    typeRoast(roasts[currentMood][0]);
+    if (heatRange && heatVal) heatVal.textContent = heatLabel(+heatRange.value);
+    serveRoast();
     moodChips.forEach(function (chip) {
       chip.addEventListener("click", function () {
         moodChips.forEach(function (c) { c.classList.remove("is-active"); });
         chip.classList.add("is-active");
         currentMood = chip.getAttribute("data-mood");
-        roastIdx[currentMood] = -1;
         serveRoast();
       });
     });
     if (roastAgain) roastAgain.addEventListener("click", serveRoast);
     if (heatRange && heatVal) {
-      heatVal.textContent = heatLabel(+heatRange.value);
+      var lastBand = heatBand(+heatRange.value);
       heatRange.addEventListener("input", function () {
-        heatVal.textContent = heatLabel(+heatRange.value);
+        var v = +heatRange.value;
+        heatVal.textContent = heatLabel(v);
+        if (heatBand(v) !== lastBand) { lastBand = heatBand(v); serveRoast(); }
       });
+      heatRange.addEventListener("change", serveRoast);
     }
   }
 

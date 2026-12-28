@@ -234,7 +234,7 @@ main{max-width:920px;margin:0 auto;padding:0 1.25rem}
 .mood-chip:active{transform:scale(.95)}
 .mood-chip.is-active{background:linear-gradient(120deg,#C26D7A,#D98A96);color:#fff;border-color:transparent;box-shadow:0 8px 18px rgba(194,109,122,.35)}
 .heat{display:flex;align-items:center;gap:.7rem;font-size:.82rem;font-weight:700;color:var(--muted);text-transform:lowercase;letter-spacing:.06em}
-.heat input[type=range]{flex:1;appearance:none;-webkit-appearance:none;height:8px;border-radius:99px;outline:none;
+.heat input[type=range]{flex:1 1 auto;min-width:0;appearance:none;-webkit-appearance:none;height:8px;border-radius:99px;outline:none;
   background:linear-gradient(90deg,#F6D9C8,#EFB26B,#C26D7A);cursor:pointer}
 .heat input[type=range]::-webkit-slider-thumb{
   -webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid var(--rose);
@@ -242,7 +242,7 @@ main{max-width:920px;margin:0 auto;padding:0 1.25rem}
 }
 .heat input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.18)}
 .heat input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid var(--rose)}
-.heat strong{color:var(--rose-deep);white-space:nowrap;text-align:right;font-size:.78rem}
+.heat strong{color:var(--rose-deep);white-space:nowrap;text-align:right;font-size:.78rem;flex:none}
 .roast-box{
   margin-top:.95rem;background:#FFF7F2;border:1.5px dashed #EFC9CE;border-radius:16px;
   padding:.85rem 1rem;min-height:5.2rem;display:flex;align-items:flex-start;gap:.15rem;
@@ -302,26 +302,71 @@ footer{text-align:center;padding:3.6rem 1rem 2.6rem;color:#A98B8B;font-size:.88r
 /* ---- phone ---- */
 @media(max-width:760px){
   .project{grid-template-columns:1fr}
-  .demo{padding:2.7rem 1.3rem 1.7rem}
+  .demo{padding:2.9rem 1.25rem 1.6rem}
+  .mini-app{max-width:100%;transform:none}
+  .project:hover .mini-app{transform:none}
   .project-body{padding:1.7rem 1.5rem 1.9rem}
 }
 @media(max-width:640px){
-  .nav{padding:.75rem 1rem}
-  .brand{font-size:1.05rem}
-  .nav nav{gap:.9rem}
-  .nav nav a{font-size:.87rem}
-  .nav-contact{padding:.38rem .85rem}
-  main{padding:0 1rem}
-  .hero{padding:3.2rem 0 1.6rem}
-  .stats{gap:1.15rem;flex-wrap:nowrap}
-  .stats strong{font-size:1.5rem}
-  .stats span{font-size:.72rem}
-  .section{padding-top:3.2rem}
+  main{padding:0 20px}
+  .nav{padding:.7rem 20px;gap:.6rem}
+  .brand{font-size:1.02rem}
+  .nav nav{gap:.85rem}
+  .nav nav a{font-size:.86rem;padding:.55rem 0}
+  .nav-contact{padding:.5rem .9rem!important}
+  .hero{padding:3rem 0 1.4rem}
+  .hero h1{font-size:clamp(3.2rem,17vw,4.6rem)}
+  .hero-line{font-size:1rem;padding:0 .25rem}
+  .hero-btns{gap:.7rem}
+  .hero-btns .btn{padding:.85rem 1.5rem;min-height:48px}
   .pebble{width:104px;height:104px}
-  .pebble-bubble{left:calc(50% + 36px)}
-  .about-card,.contact-card{padding:1.6rem}
+  .pebble-bubble{left:auto;right:calc(50% - 130px);font-size:.78rem}
+  .stats{gap:.9rem;flex-wrap:nowrap;justify-content:space-between;max-width:340px;margin-left:auto;margin-right:auto}
+  .stats div{flex:1;min-width:0}
+  .stats strong{font-size:1.45rem}
+  .stats span{font-size:.7rem;line-height:1.35}
+  .section{padding-top:3.1rem}
+  .section h2{font-size:2rem;margin-bottom:1.4rem}
+  .card{border-radius:24px}
+  .project{margin-bottom:1.6rem}
+  .demo{padding:2.9rem 20px 1.5rem}
+  .mini-app{padding:1.1rem 1rem 1.15rem;border-radius:20px}
+  .mini-task{padding:.72rem .8rem;min-height:48px}
+  .mood-chips{gap:.5rem}
+  .mood-chip{padding:.6rem .95rem;font-size:.85rem;min-height:44px}
+  .heat{gap:.55rem}
+  .heat>span{flex:none}
+  .heat strong{font-size:.74rem;min-width:0}
+  .heat input[type=range]{height:10px}
+  .heat input[type=range]::-webkit-slider-thumb{width:26px;height:26px}
+  .roast-box{padding:.9rem 1rem;min-height:5.6rem}
+  .roast-box p{font-size:1rem}
+  .roast-again{min-height:48px;padding:.8rem 1rem}
+  .project-body{padding:1.6rem 20px 1.8rem}
+  .project-body h3{font-size:1.85rem}
+  .card-btns{gap:.6rem}
+  .card-btns .btn{flex:1;text-align:center;padding:.85rem .8rem;min-height:48px}
   .skill-group{grid-template-columns:1fr;gap:.55rem}
   .skill-group h3{padding-top:0}
+  .skill-chips{gap:.55rem}
+  .chips span{font-size:.88rem;padding:.55rem .95rem}
+  .about-card,.contact-card{padding:1.6rem 20px}
+  .closing{font-size:2.6rem!important}
+  footer{padding:3rem 20px 2.2rem}
+}
+@media(max-width:400px){
+  main{padding:0 16px}
+  .nav{padding:.65rem 16px}
+  .nav nav{gap:.7rem}
+  .nav nav a{font-size:.82rem}
+  .demo{padding:2.9rem 14px 1.4rem}
+  .mini-app{padding:1rem .9rem 1.05rem}
+  .mood-chip{padding:.58rem .8rem;font-size:.82rem}
+  .heat{gap:.45rem;font-size:.76rem}
+  .heat strong{font-size:.7rem}
+  .project-body{padding:1.5rem 16px 1.7rem}
+  .about-card,.contact-card{padding:1.5rem 16px}
+  .stats span{font-size:.66rem}
 }
 @media(max-width:380px){
   .nav nav a:not(.nav-contact){display:none}
