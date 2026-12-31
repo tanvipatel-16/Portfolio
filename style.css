@@ -155,6 +155,18 @@ main{max-width:920px;margin:0 auto;padding:0 1.25rem}
 .demo{position:relative;padding:2.6rem 1.7rem 1.9rem;display:flex;align-items:center;justify-content:center}
 .demo-sage{background:linear-gradient(160deg,#DCEBDD,#F5F1EA 75%)}
 .demo-rose{background:linear-gradient(160deg,#F9E2E4,#FDEBD3 78%)}
+.demo-aubergine{background:linear-gradient(160deg,#3A0F34,#5b2150 55%,#DDE3E8 130%)}
+.label-aubergine{color:#7a2d6b}
+.live-dot-aubergine{background:#b23a8e}
+.btn-aubergine{background:linear-gradient(120deg,#3A0F34,#7a2d6b);color:#fff;box-shadow:0 12px 26px rgba(58,15,52,.35)}
+.btn-aubergine:hover{box-shadow:0 18px 34px rgba(58,15,52,.45)}
+.mini-artify{text-align:center;background:#F7F3F6}
+.mini-arch{width:110px;height:140px;margin:.2rem auto .7rem;border:3px solid #c9a24b;border-radius:60px 60px 10px 10px;background:linear-gradient(180deg,#bfe0da,#e8f3ee);display:flex;align-items:center;justify-content:center}
+.mini-lotus{font-size:3rem;color:#d96a8a;line-height:1}
+.mini-artify-title{font-family:'Playfair Display',serif;font-size:1.35rem;font-weight:700;color:#3A0F34;margin:0}
+.mini-artify-sub{font-size:.82rem;color:#7a6a76;margin:.15rem 0 .7rem}
+.aura-dots{display:flex;gap:.45rem;justify-content:center}
+.aura-dots i{width:16px;height:16px;border-radius:50%;box-shadow:0 2px 6px rgba(0,0,0,.18)}
 .demo::before,.demo::after{content:"✿";position:absolute;color:rgba(255,255,255,.85);font-size:1.3rem;animation:floaty 6s ease-in-out infinite}
 .demo::before{top:16px;left:20px}
 .demo::after{bottom:14px;right:22px;animation-delay:-3s}
