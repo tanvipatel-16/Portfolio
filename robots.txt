@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+
+Sitemap: https://tanvi.creativeinfo.store/sitemap.xml
