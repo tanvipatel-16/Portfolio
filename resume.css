@@ -1,0 +1,32 @@
+
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:Arial,Helvetica,sans-serif;background:#e5e7eb;color:#111;padding:24px 12px}
+  .page{max-width:794px;margin:0 auto;background:#fff;box-shadow:0 4px 24px rgba(0,0,0,.12);padding:42px 50px 38px;font-size:10.4pt;line-height:1.5}
+  .print-btn{display:block;margin:0 auto 18px;background:#222;color:#fff;border:0;border-radius:4px;padding:11px 26px;font:600 14px Arial,Helvetica,sans-serif;cursor:pointer}
+  h1{font-size:22pt;font-weight:700;letter-spacing:.5px;line-height:1.15}
+  .contact{font-size:10pt;color:#333;margin-top:6px;line-height:1.6;padding-bottom:8px;border-bottom:2px solid #111}
+  .contact a{color:#111;text-decoration:none}
+  .contact a:hover{text-decoration:underline}
+  h2{font-size:11pt;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;margin:14px 0 7px;padding-bottom:4px;border-bottom:1px solid #bbb}
+  p{color:#222}
+  .edu b,.skills b{color:#111}
+  .skills{line-height:1.55}
+  .proj{margin-bottom:10px}
+  .proj-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+  .proj-name{font-size:11pt;font-weight:700}
+  .proj-name a{color:#111;text-decoration:none}
+  .proj-name a:hover{text-decoration:underline}
+  .proj-date{font-size:10pt;color:#444;white-space:nowrap}
+  ul{margin:3px 0 0 18px}
+  li{color:#222;margin-bottom:2px}
+  .cert a{color:#111;text-decoration:none}
+  .cert a:hover{text-decoration:underline}
+  @page{size:A4;margin:0}
+  @media print{
+    body{background:#fff;padding:0}
+    .print-btn{display:none}
+    .page{box-shadow:none;max-width:none;width:210mm;min-height:297mm;padding:12mm 15mm 10mm}
+  }
+  @media(max-width:640px){.page{padding:28px 20px}h1{font-size:19pt}}
+
+a{display:inline-flex;align-items:center;min-height:44px}
